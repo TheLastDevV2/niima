@@ -104,7 +104,7 @@ footer .logo{width:84px}
 .hero .acoes{justify-content:flex-start}
 .busca{background:var(--branco);border:1px solid var(--cinza3);border-radius:32px;padding:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.28),0 8px 20px -12px rgba(0,0,0,.12);transform:rotate(1.2deg)}
 .busca-barra{display:flex;align-items:center;gap:12px;border:1.5px solid var(--cinza3);border-radius:999px;padding:12px 18px;color:var(--cinza6);margin-bottom:16px;font-size:16px}
-.digita{color:var(--preto);font-weight:500;white-space:nowrap;overflow:hidden;border-right:2px solid var(--preto);width:23ch;animation:digita 1.6s steps(23) .4s both,cursor 1s step-end 2s 4}
+.digita{color:var(--preto);font-weight:500;white-space:nowrap;overflow:hidden;border-right:2px solid var(--preto);max-width:23ch;padding-right:2px;animation:digita 1.6s steps(23) .4s both,cursor 1s step-end 2s 4}
 .res{border-radius:22px;padding:18px 20px}
 .res-site{background:var(--cinza0);border:1px solid var(--cinza1);animation:surge .7s cubic-bezier(.16,1,.3,1) 2.1s both}
 .res-sem{opacity:.45;margin-top:6px;animation:surge .7s cubic-bezier(.16,1,.3,1) 2.3s both}
@@ -121,7 +121,7 @@ footer .logo{width:84px}
 .res-chips span{border:1px solid var(--cinza3);background:var(--branco);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
 .res-chips .chip-forte{background:var(--preto);color:var(--branco);border-color:var(--preto)}
 .busca figcaption{font-size:13px;color:var(--cinza6);text-align:center;margin-top:14px}
-@keyframes digita{from{width:0}to{width:23ch}}
+@keyframes digita{from{max-width:0}to{max-width:23ch}}
 @keyframes cursor{50%{border-color:transparent}}
 @keyframes surge{from{opacity:0;transform:translateY(12px);filter:blur(4px)}}
 .res-sem{--o:.45}
