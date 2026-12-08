@@ -94,6 +94,46 @@ footer .logo{width:84px}
 
 @media (max-width:720px){nav a:not(.btn){display:none} .hero{padding:64px 0 56px} section{padding:64px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .btn{transition:none}}
+
+/* bolder: hero com busca, faixa do bairro, ícones */
+::selection{background:var(--preto);color:var(--branco)}
+.hero{text-align:left;padding:80px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{margin:0 0 22px;max-width:13ch}
+.hero p{margin:0 0 36px}
+.hero .acoes{justify-content:flex-start}
+.busca{background:var(--branco);border:1px solid var(--cinza3);border-radius:32px;padding:20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.28),0 8px 20px -12px rgba(0,0,0,.12);transform:rotate(1.2deg)}
+.busca-barra{display:flex;align-items:center;gap:12px;border:1.5px solid var(--cinza3);border-radius:999px;padding:12px 18px;color:var(--cinza6);margin-bottom:16px;font-size:16px}
+.digita{color:var(--preto);font-weight:500;white-space:nowrap;overflow:hidden;border-right:2px solid var(--preto);width:23ch;animation:digita 1.6s steps(23) .4s both,cursor 1s step-end 2s 4}
+.res{border-radius:22px;padding:18px 20px}
+.res-site{background:var(--cinza0);border:1px solid var(--cinza1);animation:surge .7s cubic-bezier(.16,1,.3,1) 2.1s both}
+.res-sem{opacity:.45;margin-top:6px;animation:surge .7s cubic-bezier(.16,1,.3,1) 2.3s both}
+.res-sem .res-info{margin:6px 0 0}
+.res-topo{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.res-topo b{display:block;font-size:14px;line-height:1.2}
+.res-topo small{color:var(--cinza6);font-size:13px}
+.fav{width:32px;height:32px;border-radius:50%;background:var(--preto);color:var(--branco);display:grid;place-items:center;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:15px;flex:none}
+.res-sem .fav{background:var(--cinza3);color:var(--preto)}
+.res h4{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.25;margin-bottom:6px;text-wrap:balance}
+.res-info{font-size:14px;color:var(--cinza9);margin:0 0 14px!important}
+.estrelas{letter-spacing:1px}
+.res-chips{display:flex;flex-wrap:wrap;gap:8px}
+.res-chips span{border:1px solid var(--cinza3);background:var(--branco);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.res-chips .chip-forte{background:var(--preto);color:var(--branco);border-color:var(--preto)}
+.busca figcaption{font-size:13px;color:var(--cinza6);text-align:center;margin-top:14px}
+@keyframes digita{from{width:0}to{width:23ch}}
+@keyframes cursor{50%{border-color:transparent}}
+@keyframes surge{from{opacity:0;transform:translateY(12px);filter:blur(4px)}}
+.res-sem{--o:.45}
+.faixa{background:var(--preto);color:var(--branco);overflow:hidden;padding:22px 0}
+.faixa-trilho{display:flex;width:max-content;animation:rola 40s linear infinite}
+.faixa span{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:clamp(26px,3.4vw,40px);line-height:1;padding:0 28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.faixa span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--branco);opacity:.35;margin-right:-28px}
+@keyframes rola{to{transform:translateX(-50%)}}
+.circ{background:var(--preto);color:var(--branco)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero{text-align:center}.hero h1,.hero p{margin-left:auto;margin-right:auto}.hero .acoes{justify-content:center}.busca{transform:none;max-width:480px;margin:0 auto;width:100%}}
+@media (max-width:420px){.digita{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.digita,.res-site,.res-sem,.faixa-trilho{animation:none}.digita{border-right:0}}
 </style>
 <!-- Meta Pixel Niima + API de Conversões (deduplicado por eventID) -->
 <script>
@@ -123,20 +163,37 @@ document.addEventListener('click',function(e){
 </div></header>
 
 <main>
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap hero-grid">
+  <div class="hero-txt">
   <span class="selo">Sites para o comércio do bairro</span>
   <h1>Seu negócio no Google, com site de verdade.</h1>
   <p>A Niima cria o site do seu restaurante, lanchonete ou loja: com cardápio, fotos, mapa e botão de WhatsApp. Você não precisa fazer nada.</p>
   <div class="acoes"><a class="btn btn-preto" href="#planos">Ver os planos</a><a class="btn btn-linha" href="#whatsapp">Falar no WhatsApp</a></div>
+  </div>
+  <figure class="busca">
+    <div class="busca-barra"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="digita">lanchonete perto de mim</span></div>
+    <div class="res res-site">
+      <div class="res-topo"><span class="fav">L</span><div><b>Lanches da Esquina</b><small>lanchesdaesquina.com.br</small></div></div>
+      <h4>Lanches da Esquina: cardápio e pedido pelo WhatsApp</h4>
+      <p class="res-info"><span class="estrelas" aria-label="nota 4,8">★★★★★</span> 4,8 · Aberto até 23h · 600 m</p>
+      <div class="res-chips"><span>Cardápio</span><span>Como chegar</span><span class="chip-forte">Pedir no WhatsApp</span></div>
+    </div>
+    <div class="res res-sem">
+      <div class="res-topo"><span class="fav">B</span><div><b>Burger do Zé</b><small>instagram.com › burgerdoze</small></div></div>
+      <p class="res-info">Sem site · sem cardápio · sem horário</p>
+    </div>
+    <figcaption>Exemplo de busca: quem tem site aparece completo.</figcaption>
+  </figure>
 </div></div>
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho"><span>Pizzaria</span><span>Oficina</span><span>Padaria</span><span>Barbearia</span><span>Lanchonete</span><span>Mercadinho</span><span>Salão</span><span>Pet shop</span><span>Açaí</span><span>Restaurante</span><span>Pizzaria</span><span>Oficina</span><span>Padaria</span><span>Barbearia</span><span>Lanchonete</span><span>Mercadinho</span><span>Salão</span><span>Pet shop</span><span>Açaí</span><span>Restaurante</span></div></div>
 
 <section id="atendo" class="cinza"><div class="wrap">
   <div class="titulo"><h2>Para quem eu faço</h2><p>Negócios locais que já têm cliente fiel, mas ainda não aparecem direito na internet.</p></div>
   <div class="atende">
-    <div><span class="circ" aria-hidden="true">🍽️</span><h3>Restaurantes</h3><p>Cardápio, horários, delivery e mapa num link só.</p></div>
-    <div><span class="circ" aria-hidden="true">🍔</span><h3>Lanchonetes e pizzarias</h3><p>Botão de pedido direto no WhatsApp, sem depender só do app.</p></div>
-    <div><span class="circ" aria-hidden="true">🔧</span><h3>Oficinas e serviços</h3><p>Mostre o que você faz e receba pedido de orçamento.</p></div>
-    <div><span class="circ" aria-hidden="true">🛍️</span><h3>Lojas do bairro</h3><p>Produtos, endereço e contato para quem procura no Google.</p></div>
+    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><h3>Restaurantes</h3><p>Cardápio, horários, delivery e mapa num link só.</p></div>
+    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Lanchonetes e pizzarias</h3><p>Botão de pedido direto no WhatsApp, sem depender só do app.</p></div>
+    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><h3>Oficinas e serviços</h3><p>Mostre o que você faz e receba pedido de orçamento.</p></div>
+    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span><h3>Lojas do bairro</h3><p>Produtos, endereço e contato para quem procura no Google.</p></div>
   </div>
 </div></section>
 
