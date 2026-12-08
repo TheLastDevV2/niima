@@ -95,6 +95,24 @@ footer .logo{width:84px}
 @media (max-width:720px){nav a:not(.btn){display:none} .hero{padding:64px 0 56px} section{padding:64px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .btn{transition:none}}
 </style>
+<!-- Meta Pixel Niima + API de Conversões (deduplicado por eventID) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1126377523572840');
+function niimaEv(n,cd){
+  var id=n+'.'+Date.now()+'.'+Math.random().toString(36).slice(2);
+  fbq('track',n,cd||{},{eventID:id});
+  var g=function(k){var m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):undefined};
+  try{navigator.sendBeacon('/api/event',new Blob([JSON.stringify({event_name:n,event_id:id,url:location.href,fbp:g('_fbp'),fbc:g('_fbc'),custom_data:cd||{}})],{type:'application/json'}))}catch(e){}
+}
+niimaEv('PageView');
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');if(!a)return;
+  if(a.dataset.ev==='InitiateCheckout'){niimaEv('InitiateCheckout',{value:Number(a.dataset.valor)||0,currency:'BRL',content_name:a.dataset.plano||''});}
+  else if(/whatsapp/i.test(a.getAttribute('href')||'')||/WhatsApp/.test(a.textContent)){niimaEv('Contact');}
+});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1126377523572840&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <header class="topo"><div class="wrap">
@@ -142,9 +160,9 @@ footer .logo{width:84px}
   <div class="titulo"><h2>Planos</h2><p>Escolha se paga por trimestre ou pelo ano.</p></div>
   <div class="planos">
     <div class="plano"><h3>Trimestral</h3><div class="preco">R$ 269 <small>/ 3 meses</small></div><p class="mes">cerca de R$ 90 por mês · Pix ou 3x</p></div>
-    <div class="plano forte"><span class="etq">Mais escolhido</span><h3>Anual</h3><div class="preco">R$ 697 <small>/ ano</small></div><p class="mes">cerca de R$ 58 por mês · até 12x</p></div>
+    <div class="plano forte"><span class="etq">Mais escolhido</span><h3>Anual</h3><div class="preco">R$ 597 <small>/ ano</small></div><p class="mes">12x de R$ 71,21 no cartão ou R$ 597 no Pix</p><a class="btn btn-preto" style="margin-top:16px;display:block;text-align:center" data-ev="InitiateCheckout" data-valor="597" data-plano="Niima Anual" href="https://checkout.wiven.com.br/checkout/cmxeygpl80kfv01olppc9l91v?offer=BA27BST">Assinar o anual</a></div>
   </div>
-  <p class="nota">No anual você economiza R$ 379 em relação ao trimestral. Você só paga depois de ver e aprovar o seu site.</p>
+  <p class="nota">No anual você economiza R$ 479 em relação ao trimestral. Já viu o seu site pronto? Assine por aqui.</p>
 </div></section>
 
 <section class="cinza"><div class="wrap">
