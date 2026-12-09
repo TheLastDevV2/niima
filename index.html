@@ -134,6 +134,27 @@ footer .logo{width:84px}
 @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}.hero{text-align:center}.hero h1,.hero p{margin-left:auto;margin-right:auto}.hero .acoes{justify-content:center}.busca{transform:none;max-width:480px;margin:0 auto;width:100%}}
 @media (max-width:420px){.digita{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.digita,.res-site,.res-sem,.faixa-trilho{animation:none}.digita{border-right:0}}
+
+/* fotos + revelação */
+.atende>div{padding:0 0 28px;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.atende>div:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(0,0,0,.25)}
+.atende>div>h3,.atende>div>p{padding:0 28px}
+.foto{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--cinza1)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.atende>div:hover .foto img{transform:scale(1.06)}
+.atende .circ{position:relative;margin:-26px 0 14px 28px;border:4px solid var(--branco);width:56px;height:56px}
+.final .caixa{position:relative;overflow:hidden;text-align:left;padding:80px 56px;min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.final .caixa>h2,.final .caixa>p,.final .caixa>.btn{position:relative;z-index:1}
+.final .caixa>h2{max-width:13ch}
+.final .caixa>p{max-width:34ch}
+.final-foto{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 45%);mask-image:linear-gradient(to right,transparent,#000 45%);transform:scale(1.08);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.final .caixa.visivel .final-foto,html:not(.js) .final-foto{transform:scale(1)}
+.js .revela{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1) var(--d,0ms),transform .8s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+.js .revela.visivel{opacity:1;transform:none}
+.js .atende .revela .foto img{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1) calc(var(--d,0ms) + 120ms),transform .8s cubic-bezier(.16,1,.3,1)}
+.js .atende .revela.visivel .foto img{clip-path:inset(0 0 0 0)}
+@media (max-width:720px){.final .caixa{text-align:center;align-items:center;padding:220px 24px 48px}.final-foto{width:100%;height:62%;-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}}
+@media (prefers-reduced-motion:reduce){.js .revela,.js .atende .revela .foto img,.final-foto,.atende>div,.foto img{transition:none;transform:none}.js .revela{opacity:1}.js .atende .revela .foto img{clip-path:none}}
 </style>
 <!-- Meta Pixel Niima + API de Conversões (deduplicado por eventID) -->
 <script>
@@ -190,10 +211,10 @@ document.addEventListener('click',function(e){
 <section id="atendo" class="cinza"><div class="wrap">
   <div class="titulo"><h2>Para quem eu faço</h2><p>Negócios locais que já têm cliente fiel, mas ainda não aparecem direito na internet.</p></div>
   <div class="atende">
-    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><h3>Restaurantes</h3><p>Cardápio, horários, delivery e mapa num link só.</p></div>
-    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Lanchonetes e pizzarias</h3><p>Botão de pedido direto no WhatsApp, sem depender só do app.</p></div>
-    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><h3>Oficinas e serviços</h3><p>Mostre o que você faz e receba pedido de orçamento.</p></div>
-    <div><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span><h3>Lojas do bairro</h3><p>Produtos, endereço e contato para quem procura no Google.</p></div>
+    <div><figure class="foto"><img src="/img/restaurante.jpg" alt="Balcão de restaurante de comida caseira com panelas e pratos do dia" loading="lazy" width="900" height="666"></figure><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><h3>Restaurantes</h3><p>Cardápio, horários, delivery e mapa num link só.</p></div>
+    <div><figure class="foto"><img src="/img/pizzaria.jpg" alt="Pizzaiolo tirando pizza do forno a lenha" loading="lazy" width="900" height="666"></figure><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><h3>Lanchonetes e pizzarias</h3><p>Botão de pedido direto no WhatsApp, sem depender só do app.</p></div>
+    <div><figure class="foto"><img src="/img/oficina.jpg" alt="Mecânico trabalhando no motor de um carro na oficina" loading="lazy" width="900" height="666"></figure><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><h3>Oficinas e serviços</h3><p>Mostre o que você faz e receba pedido de orçamento.</p></div>
+    <div><figure class="foto"><img src="/img/loja.jpg" alt="Fachada de uma lojinha de bairro com a porta aberta" loading="lazy" width="900" height="666"></figure><span class="circ"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg></span><h3>Lojas do bairro</h3><p>Produtos, endereço e contato para quem procura no Google.</p></div>
   </div>
 </div></section>
 
@@ -234,6 +255,7 @@ document.addEventListener('click',function(e){
 </div></section>
 
 <section class="final"><div class="wrap"><div class="caixa">
+  <img class="final-foto" src="/img/comerciante.jpg" alt="" loading="lazy" width="1400" height="779">
   <h2>Vamos colocar seu negócio no ar?</h2>
   <p>Me chama no WhatsApp e eu te mostro como ficaria o seu site.</p>
   <a class="btn" href="https://wa.me/5511911113710?text=Oi%21%20Vi%20o%20site%20da%20Niima%20e%20quero%20ver%20como%20ficaria%20o%20site%20do%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -243,5 +265,6 @@ document.addEventListener('click',function(e){
 <footer><div class="wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="150 230 3300 880" role="img" aria-label="Niima" class="logo" aria-hidden="true">
 <g fill="currentColor" transform="translate(200,1050) scale(1,-1)"><path transform="translate(0,0)" d="M140 -9Q98 -9 75.0 14.0Q52 37 52 81V412Q52 455 74.5 478.0Q97 501 139.0 501.0Q181 501 203 478Q222 458 225 424Q247 458 283 478Q327 503 384 503Q443 503 481.0 480.5Q519 458 538.0 410.5Q557 363 557 291V81Q557 37 534.0 14.0Q511 -9 468.0 -9.0Q425 -9 402.0 14.0Q379 37 379 81V284Q379 329 363.5 348.0Q348 367 318 367Q278 367 254.0 341.5Q230 316 230 273V81Q230 -9 140 -9Z"/><path transform="translate(586,0)" d="M140 -9Q98 -9 75.0 16.0Q52 41 52 88V404Q52 451 75.0 476.0Q98 501 140 501Q183 501 206.5 476.0Q230 451 230 404V88Q230 41 207.0 16.0Q184 -9 140 -9ZM140 572Q93 572 67.5 594.0Q42 616 42 658Q42 699 67.5 721.0Q93 743 140 743Q189 743 214.0 721.0Q239 699 239 658Q239 616 214.0 594.0Q189 572 140 572Z"/><path transform="translate(847,0)" d="M140 -9Q98 -9 75.0 16.0Q52 41 52 88V404Q52 451 75.0 476.0Q98 501 140 501Q183 501 206.5 476.0Q230 451 230 404V88Q230 41 207.0 16.0Q184 -9 140 -9ZM140 572Q93 572 67.5 594.0Q42 616 42 658Q42 699 67.5 721.0Q93 743 140 743Q189 743 214.0 721.0Q239 699 239 658Q239 616 214.0 594.0Q189 572 140 572Z"/><path transform="translate(1108,0)" d="M142 -9Q100 -9 77.0 14.0Q54 37 54 81V412Q54 455 76.5 478.0Q99 501 141.0 501.0Q183 501 205 478Q224 459 226 425Q246 456 279 477Q320 503 377 503Q431 503 470 477Q502 455 519 414Q542 452 580 475Q626 503 682 503Q740 503 777.0 480.5Q814 458 832.5 410.5Q851 363 851 291V81Q851 37 827.5 14.0Q804 -9 761 -9Q719 -9 696.0 14.0Q673 37 673 81V286Q673 329 660.0 348.0Q647 367 617 367Q580 367 560.5 341.0Q541 315 541 267V81Q541 37 518.0 14.0Q495 -9 452.0 -9.0Q409 -9 386.0 14.0Q363 37 363 81V286Q363 329 350.0 348.0Q337 367 307 367Q271 367 251.5 341.0Q232 315 232 267V81Q232 -9 142 -9Z"/><path transform="translate(1990,0)" d="M223 -11Q166 -11 122.5 10.0Q79 31 54.5 67.5Q30 104 30 151Q30 205 58.0 236.0Q86 267 148.0 280.5Q210 294 313 294H351V308Q351 344 332.5 359.0Q314 374 269 374Q245 374 215.0 368.5Q185 363 148 349Q121 339 102.0 346.0Q83 353 72.5 370.0Q62 387 62.5 407.0Q63 427 75.5 445.0Q88 463 114 473Q162 491 202.5 497.0Q243 503 277 503Q359 503 412.5 479.5Q466 456 492.5 407.5Q519 359 519 283V81Q519 37 498.0 14.0Q477 -9 437 -9Q396 -9 375 14Q356 34 353 70Q347 52 336 38Q318 15 289.0 2.0Q260 -11 223 -11ZM351 210H313Q274 210 248.5 204.5Q223 199 211.0 187.5Q199 176 199 158Q199 135 215.5 120.0Q232 105 263 105Q288 105 307.5 116.0Q327 127 339.0 146.5Q351 166 351 192Z"/></g>
 <path transform="translate(2828,405.0) scale(0.85,1.5)" d="M0,430 C70,250 270,80 660,10 L555,115 L640,130 L515,200 L600,225 L465,285 L545,320 L395,355 L455,400 L290,405 Q140,470 0,430 Z" fill="currentColor" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/></svg><span>Niima · Sites para o comércio do bairro</span></div></footer>
+<script>document.documentElement.classList.add('js');addEventListener('DOMContentLoaded',function(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.atende>div,.final .caixa').forEach(function(e){e.classList.add('visivel')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}})},{threshold:.2});document.querySelectorAll('.atende>div,.final .caixa').forEach(function(el,i){el.classList.add('revela');el.style.setProperty('--d',(i%4)*90+'ms');io.observe(el)})});</script>
 </body>
 </html>
