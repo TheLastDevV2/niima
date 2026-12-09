@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio — Niima</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-40%20-60%20740%20740%22%3E%3Cpath%20transform%3D%22translate%2840%2C0%29%20scale%280.9%2C1.4%29%22%20d%3D%22M0%2C430%20C70%2C250%20270%2C80%20660%2C10%20L555%2C115%20L640%2C130%20L515%2C200%20L600%2C225%20L465%2C285%20L545%2C320%20L395%2C355%20L455%2C400%20L290%2C405%20Q140%2C470%200%2C430%20Z%22%20fill%3D%22%23111%22%20stroke%3D%22%23111%22%20stroke-width%3D%2218%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#111;--cinza6:#6b6b6b;--cinza3:#d9d9d9;--cinza1:#f3f3f3;--branco:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--preto);background:var(--cinza1);display:flex;flex-direction:column;overflow:hidden}
+:focus-visible{outline:3px solid var(--preto);outline-offset:3px;border-radius:8px}
+.topo{flex:none;display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--branco);border-bottom:1px solid var(--cinza3)}
+.voltar{display:inline-flex;align-items:center;gap:8px;background:var(--preto);color:var(--branco);text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px 10px 14px;border-radius:999px;transition:transform .2s}
+.voltar:hover{transform:translateX(-2px)}
+.voltar svg{width:18px;height:18px}
+.info{flex:1;min-width:0;line-height:1.25}
+.info b{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info small{color:var(--cinza6);font-size:13px}
+.logo{display:block;width:86px;height:auto;color:var(--preto)}
+.nova{font-size:14px;font-weight:600;color:var(--preto);white-space:nowrap}
+.palco{flex:1;min-height:0;position:relative}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--branco)}
+.erro{max-width:420px;margin:80px auto;text-align:center;padding:0 24px}
+.erro h1{font-family:Nunito,system-ui,sans-serif;font-weight:900;font-size:28px;margin-bottom:10px}
+.erro a{font-weight:600}
+@media (max-width:640px){.logo-link,.nova{display:none}.voltar span{display:none}.voltar{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.voltar{transition:none}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1126377523572840');fbq('track','PageView');
+</script>
+</head>
+<body>
+<header class="topo">
+  <a class="voltar" href="/#portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg><span>Voltar pro início</span></a>
+  <div class="info"><b id="nome">Portfólio</b><small>Modelo de demonstração</small></div>
+  <a class="nova" id="nova" href="#" target="_blank" rel="noopener">Abrir em nova aba</a>
+  <a class="logo-link" href="/" aria-label="Niima, início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="150 230 3300 880" role="img" aria-label="Niima" class="logo">
+<g fill="currentColor" transform="translate(200,1050) scale(1,-1)"><path transform="translate(0,0)" d="M140 -9Q98 -9 75.0 14.0Q52 37 52 81V412Q52 455 74.5 478.0Q97 501 139.0 501.0Q181 501 203 478Q222 458 225 424Q247 458 283 478Q327 503 384 503Q443 503 481.0 480.5Q519 458 538.0 410.5Q557 363 557 291V81Q557 37 534.0 14.0Q511 -9 468.0 -9.0Q425 -9 402.0 14.0Q379 37 379 81V284Q379 329 363.5 348.0Q348 367 318 367Q278 367 254.0 341.5Q230 316 230 273V81Q230 -9 140 -9Z"/><path transform="translate(586,0)" d="M140 -9Q98 -9 75.0 16.0Q52 41 52 88V404Q52 451 75.0 476.0Q98 501 140 501Q183 501 206.5 476.0Q230 451 230 404V88Q230 41 207.0 16.0Q184 -9 140 -9ZM140 572Q93 572 67.5 594.0Q42 616 42 658Q42 699 67.5 721.0Q93 743 140 743Q189 743 214.0 721.0Q239 699 239 658Q239 616 214.0 594.0Q189 572 140 572Z"/><path transform="translate(847,0)" d="M140 -9Q98 -9 75.0 16.0Q52 41 52 88V404Q52 451 75.0 476.0Q98 501 140 501Q183 501 206.5 476.0Q230 451 230 404V88Q230 41 207.0 16.0Q184 -9 140 -9ZM140 572Q93 572 67.5 594.0Q42 616 42 658Q42 699 67.5 721.0Q93 743 140 743Q189 743 214.0 721.0Q239 699 239 658Q239 616 214.0 594.0Q189 572 140 572Z"/><path transform="translate(1108,0)" d="M142 -9Q100 -9 77.0 14.0Q54 37 54 81V412Q54 455 76.5 478.0Q99 501 141.0 501.0Q183 501 205 478Q224 459 226 425Q246 456 279 477Q320 503 377 503Q431 503 470 477Q502 455 519 414Q542 452 580 475Q626 503 682 503Q740 503 777.0 480.5Q814 458 832.5 410.5Q851 363 851 291V81Q851 37 827.5 14.0Q804 -9 761 -9Q719 -9 696.0 14.0Q673 37 673 81V286Q673 329 660.0 348.0Q647 367 617 367Q580 367 560.5 341.0Q541 315 541 267V81Q541 37 518.0 14.0Q495 -9 452.0 -9.0Q409 -9 386.0 14.0Q363 37 363 81V286Q363 329 350.0 348.0Q337 367 307 367Q271 367 251.5 341.0Q232 315 232 267V81Q232 -9 142 -9Z"/><path transform="translate(1990,0)" d="M223 -11Q166 -11 122.5 10.0Q79 31 54.5 67.5Q30 104 30 151Q30 205 58.0 236.0Q86 267 148.0 280.5Q210 294 313 294H351V308Q351 344 332.5 359.0Q314 374 269 374Q245 374 215.0 368.5Q185 363 148 349Q121 339 102.0 346.0Q83 353 72.5 370.0Q62 387 62.5 407.0Q63 427 75.5 445.0Q88 463 114 473Q162 491 202.5 497.0Q243 503 277 503Q359 503 412.5 479.5Q466 456 492.5 407.5Q519 359 519 283V81Q519 37 498.0 14.0Q477 -9 437 -9Q396 -9 375 14Q356 34 353 70Q347 52 336 38Q318 15 289.0 2.0Q260 -11 223 -11ZM351 210H313Q274 210 248.5 204.5Q223 199 211.0 187.5Q199 176 199 158Q199 135 215.5 120.0Q232 105 263 105Q288 105 307.5 116.0Q327 127 339.0 146.5Q351 166 351 192Z"/></g>
+<path transform="translate(2828,405.0) scale(0.85,1.5)" d="M0,430 C70,250 270,80 660,10 L555,115 L640,130 L515,200 L600,225 L465,285 L545,320 L395,355 L455,400 L290,405 Q140,470 0,430 Z" fill="currentColor" stroke="currentColor" stroke-width="18" stroke-linejoin="round"/></svg></a>
+</header>
+<main class="palco" id="palco"></main>
+<script>
+var P={"petstro": {"nome": "Petstrô", "url": "https://petstro.vercel.app"}, "influence": {"nome": "Influence Odontologia", "url": "https://influence-odontologia.vercel.app"}, "corpo-e-face": {"nome": "Corpo e Face", "url": "https://estetica-corpo-e-face.vercel.app"}, "wibbi-fit": {"nome": "Wibbi Fit", "url": "https://wibbi-fit.vercel.app"}, "nova-gospel": {"nome": "Pizzaria Nova Gospel", "url": "https://pizzaria-nova-gospel.vercel.app"}, "buchecha": {"nome": "Lanches do Buchecha", "url": "https://lanches-do-buchecha.vercel.app"}, "feijao": {"nome": "Feijão de Corda", "url": "https://feijao-de-corda-blond.vercel.app"}, "sabor-da-bahia": {"nome": "Sabor da Bahia", "url": "https://sabor-da-bahia.vercel.app"}};
+var slug=new URLSearchParams(location.search).get('p'),p=P[slug],palco=document.getElementById('palco');
+if(p){
+  document.title=p.nome+' — Portfólio Niima';
+  document.getElementById('nome').textContent=p.nome;
+  document.getElementById('nova').href=p.url;
+  var f=document.createElement('iframe');f.src=p.url;f.title='Site de '+p.nome;palco.appendChild(f);
+}else{
+  document.getElementById('nova').hidden=true;
+  palco.innerHTML='<div class="erro"><h1>Projeto não encontrado</h1><p><a href="/#portfolio">Voltar pro portfólio</a></p></div>';
+}
+</script>
+</body>
+</html>
